@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Valentine's Day, XinYan ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Cute fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --pink-light: #ffe4f2;
+      --pink: #ffb6c9;
+      --red: #e63950;
+      --text-main: #4a1c2c;
+      --card-shadow: 0 18px 45px rgba(229, 82, 122, 0.25);
+      --radius-large: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ffe6f0 0, #fff5f8 35%, #ffeef7 70%, #ffd1e3 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .background-hearts::before,
+    .background-hearts::after {
+      content: "❤ ❤ ❤ ❤ ❤";
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+      color: rgba(230, 57, 80, 0.22);
+      letter-spacing: 14px;
+      pointer-events: none;
+      animation: floatHearts 10s linear infinite;
+      white-space: nowrap;
+      z-index: -1;
+    }
+
+    .background-hearts::before {
+      top: 10%;
+      animation-delay: 0s;
+    }
+
+    .background-hearts::after {
+      top: 80%;
+      animation-delay: 3s;
+    }
+
+    @keyframes floatHearts {
+      0% { transform: translate(-50%, 0); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(-50%, -40px); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 245, 248, 0.96);
+      box-shadow: var(--card-shadow);
+      border-radius: var(--radius-large);
+      padding: 32px 28px 36px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 182, 201, 0.6);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 40px 46px 44px;
+      }
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 320ms ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: "Pacifico", cursive;
+      font-weight: 400;
+      color: var(--red);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.2rem);
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+
+    .accent {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .heart-divider {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+      color: rgba(230, 57, 80, 0.7);
+      font-size: 14px;
+    }
+
+    .heart-divider span {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .heart-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(230, 57, 80, 0.5), transparent);
+    }
+
+    .hero-illustration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0 12px;
+    }
+
+    .hero-illustration img {
+      max-width: 180px;
+      width: 50%;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(230, 57, 80, 0.3);
+      border: 3px solid #fff;
+      object-fit: cover;
+    }
+
+    .note-card {
+      background: linear-gradient(145deg, #fff, #ffe4f2);
+      border-radius: 18px;
+      padding: 14px 16px 13px;
+      border: 1px dashed rgba(230, 57, 80, 0.35);
+      margin: 10px 0 18px;
+      font-size: 0.9rem;
+    }
+
+    .note-card strong {
+      color: var(--red);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 160ms ease-out, box-shadow 160ms ease-out, background 160ms ease-out, color 160ms ease-out;
+      font-family: inherit;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #ff6f91, #e63950);
+      color: white;
+      box-shadow: 0 10px 25px rgba(230, 57, 80, 0.35);
+    }
+
+    button.secondary {
+      background: rgba(255, 182, 201, 0.22);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 182, 201, 0.8);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--red);
+      border: 1px dashed rgba(230, 57, 80, 0.6);
+    }
+
+    button.small {
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(230, 57, 80, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(230, 57, 80, 0.22);
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .answer-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 8px;
+      border: 1px solid rgba(255, 182, 201, 0.9);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out, background 150ms ease-out;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--red);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 18px rgba(255, 182, 201, 0.45);
+    }
+
+    .answer-card span {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .answer-card:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #ffe4f2, #fff);
+      border-color: var(--red);
+      box-shadow: 0 12px 26px rgba(230, 57, 80, 0.3);
+    }
+
+    .question-meta {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .centered {
+      text-align: center;
+    }
+
+    .question-highlight {
+      display: inline-block;
+      background: rgba(255, 182, 201, 0.35);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+      color: var(--red);
+    }
+
+    .subtle {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .final-video-wrapper {
+      margin-top: 16px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 18px 36px rgba(230, 57, 80, 0.38);
+      background: #000;
+      position: relative;
+      padding-top: 56.25%; /* 16:9 ratio */
+    }
+
+    .final-video-wrapper iframe,
+    .final-video-wrapper video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .tiny-hint {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 6px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      opacity: 0.65;
+      text-align: center;
+    }
+
+    /* Allow scrolling when the final screen is shown */
+    body.scrollable-page {
+      align-items: flex-start;
+      overflow-y: auto;
+    }
+
+    /* Sneaky "No" button behavior */
+    #noButton {
+      position: relative;
+    }
+
+    @media (max-width: 480px) {
+      .choices-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-illustration img {
+        max-width: 150px;
+      }
+    }
+  </style>
+</head>
+<body class="background-hearts">
+  <main class="container">
+    <!-- SCREEN 1: Cover -->
+    <section id="screen-cover" class="screen active">
+      <div class="eyebrow">A tiny question...</div>
+      <h1>Will you be my Valentine, <span class="accent">XinYan</span>?</h1>
+
+      <div class="heart-divider">
+        <div class="heart-line"></div>
+        <span>say yes pls</span>
+        <div class="heart-line"></div>
+      </div>
+
+      <div class="hero-illustration">
+        <!-- Cute hearts image (you can replace this URL with your own) -->
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80"
+             alt="Soft pink hearts for Valentine's Day" />
+      </div>
+
+      <p class="subtitle">
+        I made a little mini website to wander through some of our memories.
+        But first, there’s something very, very important you have to answer. 💌
+      </p>
+
+      <div class="button-row">
+        <button id="yesCover" class="primary">
+          Yes, of course 💕
+        </button>
+        <button id="noButton" class="secondary">
+          NOPE
+        </button>
+      </div>
+      <p class="tiny-hint">
+        <br />
+        P.S. Please don't click the "No" button 🥹
+      </p>
+    </section>
+
+    <!-- SCREEN 2: Scavenger Hunt Intro -->
+    <section id="screen-intro" class="screen">
+      <div class="eyebrow"> Introduction </div>
+      <h2>Welcome to our Valentine's Day website! ✨</h2>
+
+      <div class="note-card">
+        <strong>How it works:</strong> you’ll get a small question about us. Follow your heart, trust your memories, and click the answer that feels right.
+      </div>
+
+      <p>
+        Get ready for a little fun <span class="accent">POP QUIZ</span>. It's not too hard, I promise.
+        No pressure pooki! Good luck!
+      </p>
+      <p class="subtle">
+        Get ready to lock in XinYan ❤️
+      </p>
+
+      <div class="button-row">
+        <button id="startHunt" class="primary">
+          Start the quiz ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Question -->
+    <section id="screen-question" class="screen">
+      <div class="question-highlight">Question 1 out of 1</div>
+      <h2>How many Valentine's Days<br />have we spent together?</h2>
+
+      <p>
+        Think back to the flowers, the messages, the little surprises, and all the time we spent together.
+      </p>
+
+      <p class="question-meta">
+        Choose the answer that feels right - if you're not sure, you can always guess!
+      </p>
+
+      <div class="choices-grid">
+        <button class="answer-card" data-answer="0">
+          0
+          <span>Is this our very first one?</span>
+        </button>
+        <button class="answer-card" data-answer="1">
+          1
+          <span>Just one special Valentine’s?</span>
+        </button>
+        <button class="answer-card" data-answer="2">
+          2
+          <span>Two whole Valentine’s Days 💘</span>
+        </button>
+      </div>
+      <br>
+      <p class="tiny-hint centered">
+        Think <em>really</em> hard, and click to lock in your answer!
+      </p>
+    </section>
+
+    <!-- SCREEN 4: Are you sure? -->
+    <section id="screen-are-you-sure" class="screen centered">
+      <div class="eyebrow">Double check time</div>
+      <h2>Are you sure about that answer?</h2>
+
+      <p class="subtitle">
+        I know your memory is amazing, but I also know Valentine’s Days with you can feel like a blur of sweetness.
+      </p>
+      <p>
+        Take one more second to think... Are you totally sure that's the number of Valentine's Days we’ve spent together?
+      </p>
+
+      <div class="button-row" style="justify-content:center; margin-top:24px;">
+        <button id="sureYes" class="primary">
+          Yes, I’m sure 💖
+        </button>
+        <button id="sureNo" class="ghost">
+          Hmm, maybe not
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Super sure? -->
+    <section id="screen-super-sure" class="screen centered">
+      <div class="eyebrow">Last chance to change</div>
+      <h2>Super sure? Pinky promise?</h2>
+
+      <p class="subtitle">
+        Okay, this is your <span class="accent">super serious, ultra official, pinky-promise</span> confirmation.
+      </p>
+
+      <p>
+        Once you say yes again, we’ll see where your answer leads us. Think of this as the
+        “no going back (unless you click no)” button.
+      </p>
+
+      <div class="button-row" style="justify-content:center; margin-top:24px;">
+        <button id="superSureYes" class="primary">
+          Yes, super sure 🌹
+        </button>
+        <button id="superSureNo" class="ghost">
+          Actually… take me back
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: Wrong answer (cute) -->
+    <section id="screen-wrong" class="screen centered">
+      <div class="eyebrow">Close, but not quite</div>
+      <h2>I think you might be wrong… but in a cute way 🥺</h2>
+
+      <p class="subtitle">
+        Your answer was adorable, but it doesn’t quite match the tally in my heart.
+      </p>
+
+      <p>
+        The good news? Whether it’s 0, 1, 2, or a hundred, I’m just happy I get to spend
+        Valentine’s (and every other day) with you.
+      </p>
+
+      <p class="subtle">
+        How about we try that question one more time and see if we can land on the same memory?
+      </p>
+
+      <div class="button-row" style="justify-content:center; margin-top:24px;">
+        <button id="tryAgain" class="primary">
+          Take me back to the question ↩
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: Correct answer final page -->
+    <section id="screen-final" class="screen">
+      <div class="eyebrow">You got it right 🥰</div>
+      <h2>Happy Valentine’s Day, <span class="accent">XinYan</span> 💌</h2>
+
+      <div class="heart-divider">
+        <div class="heart-line"></div>
+        <span>two valentine's & counting</span>
+        <div class="heart-line"></div>
+      </div>
+
+      <p class="subtitle">
+        Yes! We’ve spent <span class="accent">2 Valentine’s Days</span> together. And every one has been my favorite, until the next one with you.
+      </p>
+
+      <div class="hero-illustration" style="margin-top:16px;">
+        <!-- Another cute image (optional, replace if you like) -->
+        <img src="https://static.vecteezy.com/system/resources/previews/058/174/840/non_2x/teddy-bear-holding-a-heart-symbolizes-love-and-comfort-on-a-pure-transparent-background-for-special-moments-teddy-bear-with-heart-isolated-on-white-background-free-png.png"
+             alt="Romantic couple silhouette with heart lights" />
+      </div>
+      <br>
+
+      <p>
+        Thank you for being my person, my safe place, and my favorite part of everyday.
+        I made this little video just for you, because words and websites still
+        aren’t enough to say how much I love you.
+      </p>
+
+      
+
+      <div class="final-video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/ibz6BiCqsd0"
+          title="Your Valentine's video for XinYan"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+
+      <p class="footer-note">
+        P.S. This might only be our 2nd Valentine’s Day... but we'll have so many more to come!
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // Simple screen navigation
+    const screens = document.querySelectorAll(".screen");
+    const showScreen = (id) => {
+      screens.forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+
+      // Toggle page scroll for the final screen
+      if (id === "screen-final") {
+        document.body.classList.add("scrollable-page");
+      } else {
+        document.body.classList.remove("scrollable-page");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // Cover screen buttons
+    const yesCover = document.getElementById("yesCover");
+    const noButton = document.getElementById("noButton");
+
+    yesCover.addEventListener("click", () => {
+      showScreen("screen-intro");
+    });
+
+    // Make the "No" button run away + never actually work
+    let dodgeDistance = 60; // how far it jumps the first time
+
+    const moveNoButton = (event) => {
+      const rect = noButton.getBoundingClientRect();
+      const parentRect = noButton.parentElement.getBoundingClientRect();
+
+      // Increase how far it runs away each time
+      dodgeDistance = Math.min(dodgeDistance + 20, parentRect.width); // cap so it stays on screen
+
+      // Pick a random direction
+      const angle = Math.random() * Math.PI * 2;
+      let offsetX = Math.cos(angle) * dodgeDistance;
+      let offsetY = Math.sin(angle) * Math.min(dodgeDistance, 80); // keep it roughly in the row
+
+      // Make sure it stays inside the parent horizontally
+      const futureLeft = rect.left + offsetX;
+      const futureRight = rect.right + offsetX;
+      if (futureLeft < parentRect.left + 8) {
+        offsetX += (parentRect.left + 8) - futureLeft;
+      } else if (futureRight > parentRect.right - 8) {
+        offsetX -= futureRight - (parentRect.right - 8);
+      }
+
+      noButton.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+      // Prevent the user from successfully clicking it
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+
+    noButton.addEventListener("mouseover", moveNoButton);
+    noButton.addEventListener("mouseenter", moveNoButton);
+    noButton.addEventListener("click", moveNoButton);
+
+    // Intro: start hunt
+    document.getElementById("startHunt").addEventListener("click", () => {
+      showScreen("screen-question");
+    });
+
+    // Question & answer flow
+    let selectedAnswer = null;
+
+    const answerCards = document.querySelectorAll(".answer-card");
+    answerCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        selectedAnswer = card.dataset.answer;
+        showScreen("screen-are-you-sure");
+      });
+    });
+
+    // Are you sure?
+    document.getElementById("sureYes").addEventListener("click", () => {
+      showScreen("screen-super-sure");
+    });
+
+    document.getElementById("sureNo").addEventListener("click", () => {
+      selectedAnswer = null;
+      showScreen("screen-question");
+    });
+
+    // Super sure?
+    document.getElementById("superSureYes").addEventListener("click", () => {
+      if (selectedAnswer === "2") {
+        showScreen("screen-final");
+      } else {
+        showScreen("screen-wrong");
+      }
+    });
+
+    document.getElementById("superSureNo").addEventListener("click", () => {
+      selectedAnswer = null;
+      showScreen("screen-question");
+    });
+
+    // Wrong → back to question
+    document.getElementById("tryAgain").addEventListener("click", () => {
+      selectedAnswer = null;
+      showScreen("screen-question");
+    });
+  </script>
+</body>
+</html>
